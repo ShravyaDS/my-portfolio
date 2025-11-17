@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shravya D S | Creative Portfolio</title>
+    <!-- Load Tailwind CSS via CDN --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for professional symbols --><script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom font import for a clean, modern look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        /* Dark Mode Base, Texture, and Smooth Scroll */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Dark Grey/Black */
+            color: #d1d5db; /* Light grey text */
+            /* Creative Addition: Subtle dark texture background */
+            background-image: radial-gradient(at 0% 0%, #1f2937 0px, transparent 50%), radial-gradient(at 100% 100%, #1f2937 0px, transparent 50%);
+            background-attachment: fixed;
+            scroll-behavior: smooth; /* For smooth navigation */
+        }
+
+        /* Accent Color: Teal/Cyan */
+        .accent-color {
+            color: #2dd4bf; 
+        }
+        .accent-bg {
+            background-color: #2dd4bf;
+        }
+
+        /* Section Separator Line */
+        .section-heading {
+            position: relative;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 70px; 
+            height: 3px;
+            background-color: #2dd4bf; /* Accent color */
+            border-radius: 9999px;
+        }
+        
+        /* Custom styles for icon rendering */
+        [lucide] {
+            stroke-width: 2.5;
+        }
+
+        /* Project Card Glow Effect on Hover (Creative Touch) */
+        .project-card {
+            transition: all 0.3s ease-in-out;
+            border: 1px solid #374151; /* Subtle border for definition */
+        }
+        .project-card:hover {
+            box-shadow: 0 0 30px rgba(45, 212, 191, 0.4); /* Stronger glow on hover */
+            border-color: #2dd4bf; 
+            transform: translateY(-5px) scale(1.03); /* Add a slight lift and zoom */
+        }
+        
+        /* Skills Tag (explicit CSS to avoid Tailwind @apply in single-file) */
+        .skill-tag {
+            padding: 0.25rem 0.75rem; /* py-1 px-3 */
+            font-size: 0.75rem; /* text-xs */
+            font-weight: 500; /* font-medium */
+            background-color: #374151; /* bg-gray-700 */
+            color: #e5e7eb; /* text-gray-200 */
+            border-radius: 9999px;
+            transition: background-color 150ms ease;
+        }
+        .skill-tag:hover { background-color: #4b5563; }
+        
+        /* Timeline line for Education */
+        .timeline-item {
+            position: relative;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #374151; /* Darker grey line */
+            margin-left: 0.75rem; /* Matches the icon padding */
+        }
+
+        /* --- New decorative & animation styles --- */
+        /* Fade-up reveal used for hero text and CTAs */
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-up { animation: fadeUp 550ms ease both; }
+
+        /* Decorative gradient ring around profile photo */
+        .profile-ring {
+            display: inline-block;
+            padding: 6px; /* ring thickness */
+            border-radius: 9999px;
+            background: conic-gradient(from 180deg at 50% 50%, #2dd4bf, #60a5fa, #a78bfa, #f472b6, #2dd4bf);
+            box-shadow: 0 8px 30px rgba(45,212,191,0.08), inset 0 0 20px rgba(255,255,255,0.02);
+            transition: transform 300ms ease, filter 300ms ease;
+        }
+        .profile-ring:hover { transform: translateY(-6px) scale(1.03); filter: saturate(1.05); }
+
+        /* Modal panel animation */
+        @keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes modalOut { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(10px) scale(0.98); } }
+        .modal-panel { transform-origin: center; }
+        .modal-panel.modal-open { animation: modalIn 220ms cubic-bezier(.2,.9,.2,1) both; }
+        .modal-panel.modal-close { animation: modalOut 160ms cubic-bezier(.2,.9,.2,1) both; }
+
+        /* Subtle decorative floating accent in hero */
+        .hero-accent {
+            position: absolute; right: -20px; top: -20px; width: 140px; height: 140px; border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, rgba(45,212,191,0.12), transparent 40%), radial-gradient(circle at 70% 70%, rgba(99,102,241,0.08), transparent 30%);
+            pointer-events: none; filter: blur(10px);
+        }
+
+        /* Skill bar fill and percent label */
+        .skill-fill {
+            height: 100%;
+            border-radius: 9999px;
+            background: linear-gradient(90deg,#2dd4bf,#06b6d4);
+            transition: width 900ms cubic-bezier(.2,.9,.2,1);
+        }
+        .skill-percent { color: #d1d5db; font-weight:600; width:3rem; text-align:right; }
+
+        /* Contact form inputs inside modal */
+        .contact-input, .contact-textarea {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            background-color: #0f1720; /* slightly darker than modal */
+            border: 1px solid #374151;
+            color: #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 0.95rem;
+        }
+        .contact-textarea { min-height: 90px; resize: vertical; }
+        .contact-input:focus, .contact-textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 6px rgba(45,212,191,0.06);
+            border-color: #2dd4bf;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation/Header (Fixed on scroll) --><header class="sticky top-0 z-50 bg-gray-900/95 backdrop-blur-sm shadow-2xl shadow-gray-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <h1 class="text-2xl font-bold accent-color">S D S</h1>
+            <nav class="hidden md:block">
+                <a href="#about" class="text-sm font-medium text-gray-300 hover:text-white px-3 py-2 rounded-md transition duration-150 hover:bg-gray-800">About</a>
+                <a href="#skills" class="text-sm font-medium text-gray-300 hover:text-white px-3 py-2 rounded-md transition duration-150 hover:bg-gray-800">Skills</a>
+                <a href="#projects" class="text-sm font-medium text-gray-300 hover:text-white px-3 py-2 rounded-md transition duration-150 hover:bg-gray-800">Projects</a>
+                <a href="#education" class="text-sm font-medium text-gray-300 hover:text-white px-3 py-2 rounded-md transition duration-150 hover:bg-gray-800">Timeline</a>
+            </nav>
+            <div class="md:hidden">
+                <!-- Hamburger Menu Icon (Simplified for single-file focus) --><button class="text-gray-400 hover:text-white p-2 rounded-md transition duration-150" onclick="alert('Navigation is available on desktop or by scrolling down!')">
+                    <i lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- Hero Section & Contact Info --><section class="mb-16 pt-8 bg-gray-800 p-8 rounded-2xl shadow-2xl border-2 border-gray-700 flex flex-col md:flex-row items-center gap-8">
+            <!-- Profile Photo with decorative gradient ring -->
+            <div class="flex-shrink-0 mb-6 md:mb-0 relative animate-fade-up">
+                <div class="hero-accent hidden md:block" aria-hidden="true"></div>
+                <div class="profile-ring">
+                    <img
+                        src="me.jpg"
+                        alt="Shravya D S Profile"
+                        class="w-40 h-40 object-cover rounded-full border-4 border-gray-900 bg-gray-900"
+                        onerror="this.onerror=null; this.src='https://placehold.co/160x160/1f2937/d1d5db?text=S+D+S'"
+                    />
+                </div>
+                <div class="mt-3 text-center text-sm text-gray-300">Hi — I'm Shravya 👋</div>
+            </div>
+
+            <div>
+                <h2 class="text-6xl font-extrabold text-white mb-4">Shravya D S</h2>
+                <p class="text-2xl accent-color mb-8">Aspiring Information Science Engineer | ML, IoT & Secure Systems Enthusiast</p>
+
+                <!-- CTA Buttons --><div class="flex flex-col sm:flex-row gap-4 mb-8">
+                    <a href="#" id="downloadResumeBtn"
+                       class="inline-flex items-center justify-center px-8 py-3 border-2 border-transparent text-lg font-medium rounded-lg shadow-xl text-gray-900 accent-bg hover:bg-teal-300 transition duration-300 transform hover:-translate-y-0.5"
+                       onclick="downloadResume(); return false;" title="Download Resume">
+                        <i lucide="download" class="w-5 h-5 mr-3"></i>
+                        Download Resume
+                    </a>
+                        <a href="#"
+                           id="contactBtn"
+                           role="button"
+                           aria-label="Show contact details"
+                           class="inline-flex items-center justify-center px-8 py-3 border-2 border-teal-500 text-lg font-medium rounded-lg text-teal-300 hover:text-white hover:bg-teal-500/10 transition duration-300 transform hover:-translate-y-0.5 cursor-pointer"
+                           onclick="openContactModal(); return false;">
+                            <i lucide="message-square" class="w-5 h-5 mr-3"></i>
+                            Get In Touch
+                        </a>
+                </div>
+
+                <!-- Contact Icons Bar --><div class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-400 border-t border-gray-700 pt-6">
+                    <a href="tel:+916363753326" aria-label="Call +91 6363753326" class="flex items-center hover:text-teal-300 transition duration-150">
+                        <i lucide="phone" class="w-4 h-4 mr-2 accent-color"></i> Contact number
+                    </a>
+                    <a href="https://linkedin.com/in/shravya-ds" target="_blank" class="flex items-center hover:text-teal-300 transition duration-150">
+                        <i lucide="linkedin" class="w-4 h-4 mr-2 accent-color"></i> LinkedIn
+                    </a>
+                    <a href="https://github.com/ShravyaDS" target="_blank" class="flex items-center hover:text-teal-300 transition duration-150">
+                        <i lucide="github" class="w-4 h-4 mr-2 accent-color"></i> GitHub
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Objective / About Me --><section id="about" class="mb-16">
+            <h3 class="section-heading text-3xl font-bold text-white">Profile Summary</h3>
+            <p class="text-lg leading-relaxed text-gray-400 bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+                Dedicated and results-driven technologist seeking an impactful role to deploy strong core competencies in enterprise Java development and SQL database management. I aim to contribute to high-performance, secure data systems while exploring opportunities in Machine Learning and IoT implementation
+            </p>
+        </section>
+
+        <!-- Technical Skills --><section id="skills" class="mb-16">
+            <h3 class="section-heading text-3xl font-bold text-white">Technical Toolkit</h3>
+            <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700 grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Languages (Spanning full width for bars) --><div class="col-span-1 md:col-span-3"> 
+                    <h4 class="text-xl font-semibold accent-color mb-4 flex items-center"><i lucide="code" class="w-5 h-5 mr-3"></i> Core Languages</h4>
+                    <div class="space-y-5">
+                        
+                        <!-- Skill Bar: Java --><div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                            <div class="w-32 flex-shrink-0">
+                                <span class="skill-tag">Java</span>
+                            </div>
+                            <div class="w-full flex items-center gap-4">
+                                <div class="flex-1 h-3 bg-gray-700 rounded-full overflow-hidden" title="Proficiency: High">
+                                    <div class="skill-fill" style="width:85%"></div>
+                                </div>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                        </div>
+
+                        <!-- Skill Bar: SQL --><div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                            <div class="w-32 flex-shrink-0">
+                                <span class="skill-tag">SQL</span>
+                            </div>
+                            <div class="w-full flex items-center gap-4">
+                                <div class="flex-1 h-3 bg-gray-700 rounded-full overflow-hidden" title="Proficiency: Good">
+                                    <div class="skill-fill" style="width:75%"></div>
+                                </div>
+                                <span class="skill-percent">75%</span>
+                            </div>
+                        </div>
+
+                        <!-- Additional Core Language Skills -->
+                        <!-- Skill Bar: HTML -->
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                            <div class="w-32 flex-shrink-0">
+                                <span class="skill-tag">HTML</span>
+                            </div>
+                            <div class="w-full flex items-center gap-4">
+                                <div class="flex-1 h-3 bg-gray-700 rounded-full overflow-hidden" title="Proficiency: Expert">
+                                    <div class="skill-fill" style="width:90%"></div>
+                                </div>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                        </div>
+
+                        <!-- Skill Bar: CSS -->
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                            <div class="w-32 flex-shrink-0">
+                                <span class="skill-tag">CSS</span>
+                            </div>
+                            <div class="w-full flex items-center gap-4">
+                                <div class="flex-1 h-3 bg-gray-700 rounded-full overflow-hidden" title="Proficiency: Advanced">
+                                    <div class="skill-fill" style="width:85%"></div>
+                                </div>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                        </div>
+
+                        <!-- Skill Bar: JavaScript -->
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                            <div class="w-32 flex-shrink-0">
+                                <span class="skill-tag">JavaScript</span>
+                            </div>
+                            <div class="w-full flex items-center gap-4">
+                                <div class="flex-1 h-3 bg-gray-700 rounded-full overflow-hidden" title="Proficiency: Intermediate">
+                                    <div class="skill-fill" style="width:70%"></div>
+                                </div>
+                                <span class="skill-percent">70%</span>
+                            </div>
+                        </div>
+
+                        <!-- Skill Bar: Python (Basics) -->
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                            <div class="w-32 flex-shrink-0">
+                                <span class="skill-tag">Python (Basics)</span>
+                            </div>
+                            <div class="w-full flex items-center gap-4">
+                                <div class="flex-1 h-3 bg-gray-700 rounded-full overflow-hidden" title="Proficiency: Basics">
+                                    <div class="skill-fill" style="width:50%"></div>
+                                </div>
+                                <span class="skill-percent">50%</span>
+                            </div>
+                        </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Software & Tools --><div class="md:col-span-2 lg:col-span-1">
+                    <h4 class="text-xl font-semibold accent-color mb-4 flex items-center mt-6 md:mt-0"><i lucide="tool" class="w-5 h-5 mr-3"></i> Software & IDEs</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tech-stack">Visual Studio Code</span>
+                        <span class="tech-stack">Eclipse IDE</span>
+                        <span class="tech-stack">MySQL Server</span>
+                        <span class="tech-stack">Arduino IDE</span>
+                    </div>
+                </div>
+
+                <!-- Analytics & Visualization --><div class="md:col-span-1 lg:col-span-1">
+                    <h4 class="text-xl font-semibold accent-color mb-4 flex items-center mt-6 md:mt-0"><i lucide="pie-chart" class="w-5 h-5 mr-3"></i> Data & Analytics</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tech-stack">Tableau</span>
+                        <span class="tech-stack">Excel</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section (Grid Layout) --><section id="projects" class="mb-16">
+            <h3 class="section-heading text-3xl font-bold text-white">Showcase Projects</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Project Card 1: Leximind --><div class="project-card bg-gray-900 p-6 rounded-xl shadow-xl border border-gray-700">
+                    <h4 class="text-2xl font-bold text-white mb-3 flex items-center accent-color"><i lucide="brain-circuit" class="w-6 h-6 mr-3"></i> Leximind</h4>
+                    <p class="text-teal-400 font-medium mb-4 text-sm">ML Tool For Dyslexia Text Correction</p>
+                    <p class="text-gray-400 mb-4 text-sm leading-relaxed">LexiMind is an innovative assistive technology project designed to bridge the gap between handwritten educational materials and accessible digital correction. The system combines robust enterprise-grade backend development with specialized Machine Learning techniques to offer a high-impact solution for a real-world social challenge.</p>
+                    <div class="flex flex-wrap gap-1 text-xs font-semibold pt-2">
+                        <span class="tech-stack">Python</span>
+                        <span class="tech-stack">OCR</span>
+                        <span class="tech-stack">NLP</span>
+                        <span class="tech-stack">Machine Learning</span>
+                    </div>
+                </div>
+
+                <!-- Project Card 2: Women Shield --><div class="project-card bg-gray-900 p-6 rounded-xl shadow-xl border border-gray-700">
+                    <h4 class="text-2xl font-bold text-white mb-3 flex items-center accent-color"><i lucide="shield-check" class="w-6 h-6 mr-3"></i> Women Shield</h4>
+                    <p class="text-teal-400 font-medium mb-4 text-sm">Secure IoT Safety Device (Award Winner)</p>
+                    <p class="text-gray-400 mb-4 text-sm leading-relaxed">An IoT-based safety device using ESP8266 and GPS for real-time tracking, sending alerts to the Telegram App during emergencies. (Secured 2nd place in Mini Project Expo).</p>
+                    <div class="flex flex-wrap gap-1 text-xs font-semibold pt-2">
+                        <span class="tech-stack">IoT</span>
+                        <span class="tech-stack">Arduino IDE</span>
+                        <span class="tech-stack">ESP8266</span>
+                        <span class="tech-stack">GPS Module</span>
+                    </div>
+                </div>
+
+                <!-- Project Card 3: VaultNote --><div class="project-card bg-gray-900 p-6 rounded-xl shadow-xl border border-gray-700">
+                    <h4 class="text-2xl font-bold text-white mb-3 flex items-center accent-color"><i lucide="lock-keyhole" class="w-6 h-6 mr-3"></i> VaultNote</h4>
+                    <p class="text-teal-400 font-medium mb-4 text-sm">Secure Note Storage System</p>
+                    <p class="text-gray-400 mb-4 text-sm leading-relaxed">Secure note management app developed in Java and MySQL. Notes are obfuscated by splitting and reversing them for enhanced data privacy.</p>
+                    <div class="flex flex-wrap gap-1 text-xs font-semibold pt-2">
+                        <span class="tech-stack">Java</span>
+                        <span class="tech-stack">JDBC</span>
+                        <span class="tech-stack">MySQL</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Tech Stack Styling for Project Cards --><style>
+                .tech-stack {
+                    padding: 0.125rem 0.5rem; /* px-2 py-0.5 */
+                    background-color: #374151; /* bg-gray-700 */
+                    color: #2dd4bf; /* text-teal-300 */
+                    border-radius: 0.375rem; /* rounded-md */
+                    transition: background-color 150ms ease;
+                    font-size: 0.75rem;
+                    font-weight: 600;
+                }
+                .tech-stack:hover { background-color: #4b5563; }
+            </style>
+        </section>
+
+        <!-- Education and Achievements (Timeline/Grid Layout) --><div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            
+            <!-- Education Timeline --><section id="education" class="mb-8">
+                <h3 class="section-heading text-3xl font-bold text-white">Academic Timeline</h3>
+                <div class="space-y-6">
+
+                    <!-- Entry 1: College --><div class="timeline-item pl-8 ml-4 pb-6">
+                        <div class="absolute left-0 top-0 w-4 h-4 rounded-full accent-bg transform -translate-x-1/2 mt-1 border-2 border-gray-900 shadow-md"></div>
+                        <p class="text-sm font-light text-gray-400">2022 - 2026 (Expected)</p>
+                        <h4 class="text-xl font-semibold accent-color">B.E. in Information Science</h4>
+                        <p class="text-md text-gray-300">Canara Engineering College, Mangaluru, India</p>
+                        <p class="text-sm font-medium text-gray-500 mt-1">CGPA: 7.85</p>
+                    </div>
+
+                    <!-- Entry 2: PUC --><div class="timeline-item pl-8 ml-4 pb-6">
+                        <div class="absolute left-0 top-0 w-4 h-4 rounded-full accent-bg transform -translate-x-1/2 mt-1 border-2 border-gray-900 shadow-md"></div>
+                        <p class="text-sm font-light text-gray-400">2020 - 2022</p>
+                        <h4 class="text-xl font-semibold accent-color">Pre-University (PCMB)</h4>
+                        <p class="text-md text-gray-300">Sri J.C.B.M College, Sringeri, India</p>
+                        <p class="text-sm font-medium text-gray-500 mt-1">Percentage: 78%</p>
+                    </div>
+
+                    <!-- Entry 3: SSLC (Final item - no line below) --><div class="timeline-item pl-8 ml-4 pb-0">
+                        <div class="absolute left-0 top-0 w-4 h-4 rounded-full accent-bg transform -translate-x-1/2 mt-1 border-2 border-gray-900 shadow-md"></div>
+                        <p class="text-sm font-light text-gray-400">2020</p>
+                        <h4 class="text-xl font-semibold accent-color">SSLC</h4>
+                        <p class="text-md text-gray-300">G.H.S Holekoppa School, Sringeri, India</p>
+                        <p class="text-sm font-medium text-gray-500 mt-1">Percentage: 86.04%</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certifications & Achievements --><section id="achievements" class="mb-8">
+                <h3 class="section-heading text-3xl font-bold text-white">Certifications & Awards</h3>
+                <ul class="space-y-4 bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+                    <li class="flex items-start">
+                        <i lucide="award" class="w-5 h-5 text-yellow-400 mr-3 mt-1 flex-shrink-0"></i>
+                        <p class="text-gray-300">2nd place in Mini Project Expo for Women Shield (CEC).</p>
+                    </li>
+                    <li class="flex items-start">
+                        <i lucide="graduation-cap" class="w-5 h-5 accent-color mr-3 mt-1 flex-shrink-0"></i>
+                        <p class="text-gray-300">Certified in Java Programming (NPTEL).</p>
+                    </li>
+                    <li class="flex items-start">
+                        <i lucide="bar-chart-3" class="w-5 h-5 accent-color mr-3 mt-1 flex-shrink-0"></i>
+                        <p class="text-gray-300">Certified in Data Visualization with Tableau (Coursera).</p>
+                    </li>
+                    <li class="flex items-start">
+                        <i lucide="database" class="w-5 h-5 accent-color mr-3 mt-1 flex-shrink-0"></i>
+                        <p class="text-gray-300">Certified in SQL Fundamentals (CodeChef).</p>
+                    </li>
+                    <li class="flex items-start">
+                        <i lucide="zap" class="w-5 h-5 accent-color mr-3 mt-1 flex-shrink-0"></i>
+                        <p class="text-gray-300">Participated in AI Workshop - Build Your Own Generative Al Model (NxtWave).</p>
+                    </li>
+                    <li class="flex items-start">
+                        <i lucide="heart" class="w-5 h-5 text-red-500 mr-3 mt-1 flex-shrink-0"></i>
+                        <p class="text-gray-300">Active Social Outreach and NSS Volunteer.</p>
+                    </li>
+                </ul>
+            </section>
+        </div>
+        
+    </main>
+
+    <!-- Footer --><footer class="bg-gray-950 text-gray-400 py-8 mt-16 border-t border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm mb-4">Shravya D S Portfolio | Built with Passion and Code.</p>
+            <div class="flex justify-center space-x-6">
+                <a href="https://linkedin.com/in/shravya-ds" target="_blank" class="text-gray-500 hover:text-teal-400 transition duration-150"><i lucide="linkedin" class="w-6 h-6"></i></a>
+                <a href="https://github.com/ShravyaDS" target="_blank" class="text-gray-500 hover:text-teal-400 transition duration-150"><i lucide="github" class="w-6 h-6"></i></a>
+                <a href="mailto:shravyasaliyan44@gmail.com" class="text-gray-500 hover:text-teal-400 transition duration-150"><i lucide="mail" class="w-6 h-6"></i></a>
+            </div>
+            <p class="text-xs mt-4 text-gray-600">© 2025. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Contact Modal (hidden by default) -->
+    <div id="contactModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50">
+            <div class="bg-gray-900 text-gray-100 rounded-xl p-6 w-11/12 max-w-md shadow-2xl border border-gray-700 modal-panel">
+            <div class="flex justify-between items-start">
+                <h4 class="text-lg font-semibold">Contact Me</h4>
+                <button aria-label="Close contact" onclick="closeContactModal()" class="text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+            </div>
+            <div class="mt-4 space-y-3 text-sm text-gray-300">
+                <div><strong>Email:</strong> <a href="mailto:shravyasaliyan44@gmail.com" class="text-teal-300 hover:underline">shravyasaliyan44@gmail.com</a></div>
+                <div><strong>Phone:</strong> <a href="tel:+916363753326" aria-label="Call +91 6363753326" class="text-teal-300 hover:underline">Contact number</a></div>
+                <div><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/shravya-ds" target="_blank" class="text-teal-300 hover:underline">linkedin.com/in/shravya-ds</a></div>
+                <div><strong>GitHub:</strong> <a href="https://github.com/ShravyaDS" target="_blank" class="text-teal-300 hover:underline">github.com/ShravyaDS</a></div>
+            </div>
+
+            <!-- New: Inline message form that opens user's mail client via mailto -->
+            <form id="contactForm" onsubmit="sendMessage(event)" class="mt-4">
+                <label for="contactName" class="sr-only">Your name (optional)</label>
+                <input id="contactName" type="text" placeholder="Your name (optional)" class="contact-input" />
+
+                <label for="contactMessage" class="sr-only">Message</label>
+                <textarea id="contactMessage" placeholder="Write a short message..." required class="contact-textarea mt-3"></textarea>
+
+                <div class="flex justify-end gap-3 mt-3">
+                    <button type="button" onclick="closeContactModal()" class="px-4 py-2 rounded-lg bg-gray-700 text-gray-200">Cancel</button>
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-teal-500 text-gray-900 font-medium hover:bg-teal-400">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Downloads a resume file reliably by fetching and creating a blob link.
+        function downloadResume() {
+            // Use the actual filename in the project folder
+            const url = 'Shravya_DS_4CB22IS049 (1).pdf'; // file in workspace
+            // Try fetching the file and forcing a download
+            fetch(url).then(function(resp) {
+                if (!resp.ok) throw new Error('Network response was not ok');
+                return resp.blob();
+            }).then(function(blob) {
+                const blobUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                // Suggest a cleaner filename for download
+                a.download = 'Shravya-DS-4CB22IS049.pdf';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+            }).catch(function() {
+                // Fallback: open in a new tab (user can then save)
+                window.open(url, '_blank');
+            });
+        }
+        function openContactModal() {
+            const modal = document.getElementById('contactModal');
+            const panel = modal.querySelector('.modal-panel');
+            // ensure any stale close class is removed
+            panel.classList.remove('modal-close');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            // trigger open animation
+            void panel.offsetWidth; // force reflow
+            panel.classList.add('modal-open');
+            // trap focus (basic)
+            setTimeout(() => { modal.querySelector('button, a').focus(); }, 60);
+        }
+        function closeContactModal() {
+            const modal = document.getElementById('contactModal');
+            const panel = modal.querySelector('.modal-panel');
+            // play close animation then hide
+            panel.classList.remove('modal-open');
+            panel.classList.add('modal-close');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                panel.classList.remove('modal-close');
+            }, 180);
+        }
+        // Close modal on ESC or click outside
+        document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeContactModal(); });
+        document.addEventListener('click', function(e){
+            const modal = document.getElementById('contactModal');
+            if (!modal.classList.contains('hidden')) {
+                // If the click originated from the contact button or inside the modal, ignore it
+                if (e.target.closest && (e.target.closest('#contactBtn') || e.target.closest('#contactModal'))) {
+                    return;
+                }
+                const content = modal.firstElementChild;
+                if (!content.contains(e.target)) closeContactModal();
+            }
+        });
+
+        // Send message via user's email client using mailto (no backend required)
+        function sendMessage(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+            if (!message) {
+                alert('Please write a short message before sending.');
+                document.getElementById('contactMessage').focus();
+                return;
+            }
+            const subject = encodeURIComponent(name ? `Portfolio message from ${name}` : 'Portfolio message');
+            const body = encodeURIComponent(message + '\n\n— Sent via portfolio');
+            const mailto = `mailto:shravyasaliyan44@gmail.com?subject=${subject}&body=${body}`;
+            // Open default mail client
+            window.location.href = mailto;
+            // Close modal shortly after invoking mail client
+            setTimeout(closeContactModal, 600);
+        }
+    </script>
+
+    <!-- Script to correctly render Lucide icons --><script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
